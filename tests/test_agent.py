@@ -49,7 +49,16 @@ async def test_chat_page(client):
     response = await client.get("/agent")
     assert response.status_code == 200
     assert 'lang="ru"' in response.text
-    assert "/api/v1/agent/chat" in response.text
+    assert "/agent/chat.js" in response.text
+    assert "/agent/chat.css" in response.text
+
+    script = await client.get("/agent/chat.js")
+    assert script.status_code == 200
+    assert "/api/v1/agent/chat" in script.text
+
+    styles = await client.get("/agent/chat.css")
+    assert styles.status_code == 200
+    assert ".formatted" in styles.text
 
 
 @pytest.mark.parametrize("status", [429, 502, 503, 504])

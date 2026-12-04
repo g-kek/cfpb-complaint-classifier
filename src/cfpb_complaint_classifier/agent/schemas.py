@@ -64,7 +64,14 @@ class ToolStep(BaseModel):
     result: dict[str, Any]
 
 
+class RunbookExcerpt(BaseModel):
+    id: str
+    title: str
+    text: str
+
+
 class ChatResponse(BaseModel):
     answer: str
     steps: list[ToolStep] = Field(default_factory=list)
     request_id: UUID
+    sources: list[RunbookExcerpt] = Field(default_factory=list)
