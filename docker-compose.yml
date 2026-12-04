@@ -14,6 +14,8 @@ x-task-environment: &task-environment
   TASK_MAX_ATTEMPTS: ${TASK_MAX_ATTEMPTS:-3}
   TASK_RETRY_DELAY_SECONDS: ${TASK_RETRY_DELAY_SECONDS:-0.5}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
   OTEL_DISCOVER_COLLECTOR: ${OTEL_DISCOVER_COLLECTOR:-true}
   OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED:-false}
   OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://collector:4318}
@@ -34,7 +36,7 @@ x-observer: &observer
 
 x-collector: &collector
   <<: *observer
-  image: otel/opentelemetry-collector-contrib:${OTEL_COLLECTOR_VERSION:-0.134.0}
+  image: otel/opentelemetry-collector-contrib:${OTEL_COLLECTOR_VERSION:-0.134.1}
   mem_limit: 128m
   volumes:
     - ./observability/collector:/conf:ro
@@ -48,6 +50,13 @@ services:
     environment:
       OTEL_SERVICE_NAME: ${API_OTEL_SERVICE_NAME:-api}
       OTEL_INSTANCE_ID: ${API_INSTANCE_ID:-api-1}
+      AGENT_API_KEY: ${AGENT_API_KEY:-}
+      AGENT_BASE_URL: ${AGENT_BASE_URL:-https://ftii.llm.actcognitive.org/v1}
+      AGENT_MODEL: ${AGENT_MODEL:-bonsai2-27b}
+      AGENT_TIMEOUT_SECONDS: ${AGENT_TIMEOUT_SECONDS:-60}
+      AGENT_RABBITMQ_MANAGEMENT_URL: http://rabbitmq:15672
+      AGENT_PROMETHEUS_URL: http://prometheus:9090
+      AGENT_LOKI_URL: http://loki:3100
       <<: *task-environment
     ports:
       - "8080:8000"
@@ -188,7 +197,15 @@ services:
       dockerfile: docker/training.Dockerfile
     image: cfpb-model-check:local
     command: ["python", "-m", "training.bootstrap"]
+    mem_limit: ${MODEL_CHECK_MEMORY_LIMIT:-512m}
     environment:
+      BOOTSTRAP_TRAINING_MODE: ${BOOTSTRAP_TRAINING_MODE:-demo}
+      DEMO_TRAIN_MAX_SAMPLES: ${DEMO_TRAIN_MAX_SAMPLES:-1200}
+      DEMO_TRAIN_MAX_FEATURES: ${DEMO_TRAIN_MAX_FEATURES:-3000}
+      DEMO_TRAIN_MAX_TEXT_CHARS: ${DEMO_TRAIN_MAX_TEXT_CHARS:-2000}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      GIT_PYTHON_REFRESH: quiet
       MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR: "false"
       MLFLOW_TRACKING_URI: http://mlflow:5000
       MLFLOW_MODEL_NAME: ${MLFLOW_MODEL_NAME:-cfpb-complaint-classifier}
@@ -321,7 +338,9 @@ services:
       context: .
       dockerfile: docker/mlflow.Dockerfile
     image: cfpb-mlflow:local
+    mem_limit: ${MLFLOW_MEMORY_LIMIT:-512m}
     environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
       MLFLOW_S3_ENDPOINT_URL: http://minio:9000
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minio}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minio-local-password}
@@ -359,6 +378,7 @@ services:
     profiles: [logs, observability]
     image: grafana/loki:${LOKI_VERSION:-3.5.5}
     mem_limit: 320m
+    ports: ["127.0.0.1:3100:3100"]
     command: [-config.file=/etc/loki/pipeline.yaml]
     volumes:
       - ./observability/loki.yaml:/etc/loki/pipeline.yaml:ro

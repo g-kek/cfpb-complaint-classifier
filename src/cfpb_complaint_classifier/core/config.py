@@ -1,6 +1,6 @@
 import math
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +29,13 @@ class Settings(BaseSettings):
     shutdown_timeout_seconds: float = Field(default=30.0, gt=0)
     task_max_attempts: int = Field(default=3, ge=1)
     task_retry_delay_seconds: float = Field(default=0.5, gt=0)
+    agent_api_key: SecretStr = SecretStr("")
+    agent_base_url: str = "https://ftii.llm.actcognitive.org/v1"
+    agent_model: str = "bonsai2-27b"
+    agent_timeout_seconds: float = Field(default=60, gt=0, le=120)
+    agent_rabbitmq_management_url: str = "http://127.0.0.1:15672"
+    agent_prometheus_url: str = "http://127.0.0.1:9090"
+    agent_loki_url: str = "http://127.0.0.1:3100"
 
     @model_validator(mode="after")
     def validate_limits(self) -> "Settings":

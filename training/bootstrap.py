@@ -1,4 +1,4 @@
-"""Prepare the previous practical's model only when starting an empty registry."""
+"""Train a model when starting an empty registry; keep existing aliases intact."""
 
 import logging
 import os
@@ -26,6 +26,16 @@ def main():
         if version.status != "READY":
             raise RuntimeError("Registered model version is not READY")
         return
+
+    mode = os.getenv("BOOTSTRAP_TRAINING_MODE", "full")
+    if mode == "demo":
+        from training.demo import train_demo
+
+        configure_tracking(None, EXPERIMENT_NAME)
+        train_demo(Path("data/cfpb"), model, alias)
+        return
+    if mode != "full":
+        raise ValueError("BOOTSTRAP_TRAINING_MODE must be demo or full")
 
     from training import prepare
     from training.eda import run_eda

@@ -40,6 +40,7 @@ serving = [
     "scikit-learn>=1.6,<2",
 ]
 web = [
+    "httpx>=0.28.1",
     "opentelemetry-sdk>=1.39,<2",
     "opentelemetry-exporter-otlp-proto-http>=1.39,<2",
     "psutil>=7,<8",
@@ -95,6 +96,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+"src/cfpb_complaint_classifier/agent/*.py" = ["RUF001"]
 "tests/**/*.py" = ["S101"]
 "tests/test_pipeline_integration.py" = ["ASYNC109"]
 "scripts/run_backpressure_experiments.py" = ["S603"]

@@ -1,0 +1,9 @@
+Снимок под нагрузкой, UTC 2026-11-27 16:53:03
+cfpb-complaint-classifier-collector-1 64.21MiB / 128MiB
+cfpb-complaint-classifier-grafana-1 98.55MiB / 288MiB
+cfpb-complaint-classifier-loki-1 68.27MiB / 320MiB
+cfpb-complaint-classifier-metrics-collector-1 59.71MiB / 128MiB
+cfpb-complaint-classifier-prometheus-1 42.09MiB / 224MiB
+cfpb-complaint-classifier-tempo-1 86.56MiB / 256MiB
+cfpb-complaint-classifier-vector-1 13.7MiB / 128MiB
+Суммарное потребление 433.1 MiB из 1472 MiB лимитов

@@ -4,6 +4,12 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 from cfpb_complaint_classifier import app as app_module
+from cfpb_complaint_classifier.core.config import Settings
+
+
+@pytest.fixture(autouse=True)
+def isolate_dotenv(monkeypatch):
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
 
 
 @pytest.fixture(autouse=True)
