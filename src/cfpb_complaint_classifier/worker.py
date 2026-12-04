@@ -85,6 +85,11 @@ def create_worker_app(settings: Settings | None = None) -> FastAPI:
     app.state.broker = broker
     app.add_api_route("/healthz", liveness, methods=["GET"])
 
+    @app.get("/model")
+    async def active_model() -> dict[str, str]:
+        model = app.state.model
+        return {"model_name": model.name, "model_version": model.version}
+
     @broker.subscriber(
         task_queue(settings),
         task_exchange(settings),

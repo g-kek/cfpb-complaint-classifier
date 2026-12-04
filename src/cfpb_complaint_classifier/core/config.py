@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     agent_rabbitmq_management_url: str = "http://127.0.0.1:15672"
     agent_prometheus_url: str = "http://127.0.0.1:9090"
     agent_loki_url: str = "http://127.0.0.1:3100"
+    agent_ops_url: str = ""
 
     @model_validator(mode="after")
     def validate_limits(self) -> "Settings":

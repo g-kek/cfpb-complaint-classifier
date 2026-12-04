@@ -97,6 +97,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "src/cfpb_complaint_classifier/agent/*.py" = ["RUF001"]
+"src/cfpb_complaint_classifier/agent/controller.py" = ["S603"]
 "tests/**/*.py" = ["S101"]
 "tests/test_pipeline_integration.py" = ["ASYNC109"]
 "scripts/run_backpressure_experiments.py" = ["S603"]

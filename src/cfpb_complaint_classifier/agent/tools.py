@@ -11,6 +11,10 @@ import httpx
 import psutil
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from cfpb_complaint_classifier.agent.operations import (
+    ScaleWorkers,
+    SwitchModel,
+)
 from cfpb_complaint_classifier.core.logging import task_context
 from cfpb_complaint_classifier.db.tasks import get_result
 from cfpb_complaint_classifier.messaging import (
@@ -44,19 +48,54 @@ class ResultArguments(Arguments):
 
 
 TOOL_TYPES = {
-    "system_health": (Arguments, "Проверить PostgreSQL и память процесса API."),
-    "queue_status": (Arguments, "Прочитать очередь RabbitMQ, backlog и consumers."),
+    "system_health": (
+        Arguments,
+        "Проверить PostgreSQL и память процесса API.",
+    ),
+    "queue_status": (
+        Arguments,
+        "Прочитать очередь RabbitMQ, backlog и consumers.",
+    ),
     "pipeline_metrics": (
         Arguments,
-        "Прочитать скорость обработки, ошибки, RAM worker и p95 из Prometheus.",
+        "Скорость обработки, ошибки, RAM worker и p95 из Prometheus.",
     ),
-    "recent_logs": (LogArguments, "Прочитать свежие логи из Loki за 1–60 минут."),
-    "task_result": (ResultArguments, "Получить результат задачи по UUID из БД."),
+    "recent_logs": (
+        LogArguments,
+        "Прочитать свежие логи из Loki за 1–60 минут.",
+    ),
+    "task_result": (
+        ResultArguments,
+        "Получить результат задачи по UUID из БД.",
+    ),
     "submit_complaint": (
         SubmitArguments,
         "Отправить одну жалобу в ML-пайплайн. Только по просьбе пользователя.",
     ),
 }
+
+OPS_TOOLS = {
+    "worker_status": (
+        Arguments,
+        "Число реплик worker и загруженные версии моделей.",
+    ),
+    "scale_workers": (
+        ScaleWorkers,
+        "Установить конечное число реплик worker (1 или 2).",
+    ),
+    "list_models": (
+        Arguments,
+        "Готовые версии классификатора и текущий алиас в MLflow.",
+    ),
+    "switch_model": (
+        SwitchModel,
+        "Переключить классификатор на версию из MLflow.",
+    ),
+}
+OPS_MUTATIONS = {"scale_workers", "switch_model"}
+OPS_TIMEOUT = httpx.Timeout(420, connect=3)
+OPS_READ_TIMEOUT = httpx.Timeout(30, connect=3)
+
 
 METRICS = {
     "processed_per_second": (
@@ -74,7 +113,11 @@ METRICS = {
 }
 
 
-def definitions(allow_actions: bool) -> list[dict[str, Any]]:
+def definitions(
+    allow_actions: bool, allow_operations: bool = False
+) -> list[dict[str, Any]]:
+    tool_types = TOOL_TYPES | OPS_TOOLS if allow_operations else TOOL_TYPES
+
     return [
         {
             "type": "function",
@@ -84,7 +127,7 @@ def definitions(allow_actions: bool) -> list[dict[str, Any]]:
                 "parameters": schema.model_json_schema(),
             },
         }
-        for name, (schema, description) in TOOL_TYPES.items()
+        for name, (schema, description) in tool_types.items()
         if allow_actions or name != "submit_complaint"
     ]
 
@@ -102,32 +145,64 @@ def redact(value: str) -> str:
 
 class ToolContext:
     def __init__(
-        self, app, client: httpx.AsyncClient, request_id: UUID, allow_actions: bool
+        self,
+        app,
+        client: httpx.AsyncClient,
+        request_id: UUID,
+        allow_actions: bool,
+        allow_operations: bool = False,
     ):
         self.app = app
         self.settings = app.state.settings
         self.client = client
         self.request_id = request_id
         self.allow_actions = allow_actions
+        self.allow_operations = allow_operations
+        self.ops_attempted: set[str] = set()
         self.submitted: dict[str, Any] | None = None
 
-    async def execute(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
-        if name not in TOOL_TYPES:
+    async def execute(
+        self,
+        name: str,
+        arguments: dict[str, Any],
+    ) -> dict[str, Any]:
+        tool = TOOL_TYPES.get(name) or OPS_TOOLS.get(name)
+
+        if tool is None:
             return {"error": "Unknown tool"}
+
+        if name in OPS_TOOLS and not self.allow_operations:
+            return {"error": "Управление доступно в локальном режиме up-ops."}
+
         if name == "submit_complaint" and not self.allow_actions:
             return {"error": "Действия выключены. Включите разрешение в чате."}
+
         try:
-            schema = TOOL_TYPES[name][0]
+            schema = tool[0]
             validated = schema.model_validate(arguments)
+
+            if name in OPS_MUTATIONS:
+                if name in self.ops_attempted:
+                    return {
+                        "error": "Операция уже запрашивалась.",
+                    }
+                self.ops_attempted.add(name)
+
             result = await getattr(self, name)(**validated.model_dump())
-            logger.info("agent_tool_completed", extra={"fields": {"tool": name}})
+            logger.info(
+                "agent_tool_completed",
+                extra={"fields": {"tool": name}},
+            )
             return result
         except ValidationError:
             return {"error": "Invalid tool arguments"}
         except QueueOverloadedError:
-            return {"error": "Очередь заполнена. Повторите позже.", "retryable": True}
+            return {
+                "error": "Очередь заполнена. Повторите позже.",
+                "retryable": True,
+            }
         except BrokerUnavailableError:
-            return {"error": "Брокер недоступен. Подтверждение отправки не получено."}
+            return {"error": "Брокер недоступен. Отправка не подтверждена."}
         except Exception as exc:
             logger.warning(
                 "agent_tool_failed",
@@ -137,6 +212,39 @@ class ToolContext:
                 "error": "Источник недоступен или вернул некорректные данные.",
                 "source": name,
             }
+
+    async def ops_request(
+        self, method: str, resource: str, body: dict[str, int] | None = None
+    ) -> dict[str, Any]:
+        timeout = OPS_TIMEOUT if method == "PUT" else OPS_READ_TIMEOUT
+        url = f"{self.settings.agent_ops_url.rstrip('/')}/{resource}"
+
+        response = await self.client.request(
+            method,
+            url,
+            json=body,
+            timeout=timeout,
+        )
+        data = response.json()
+
+        if response.is_error:
+            return {
+                "error": data.get("detail", "Ошибка контроллера."),
+            }
+
+        return data
+
+    async def worker_status(self) -> dict[str, Any]:
+        return await self.ops_request("GET", "workers")
+
+    async def scale_workers(self, replicas: int) -> dict[str, Any]:
+        return await self.ops_request("PUT", "workers", {"replicas": replicas})
+
+    async def list_models(self) -> dict[str, Any]:
+        return await self.ops_request("GET", "models")
+
+    async def switch_model(self, version: int) -> dict[str, Any]:
+        return await self.ops_request("PUT", "models", {"version": version})
 
     async def system_health(self) -> dict[str, Any]:
         report = await build_health_report(self.app.state.db_engine)
@@ -167,10 +275,11 @@ class ToolContext:
         )
         response.raise_for_status()
         data = response.json()
-        if not all(
-            isinstance(data.get(key), int) for key in ("messages_ready", "consumers")
-        ):
+        counters = ("messages_ready", "consumers")
+
+        if not all(isinstance(data.get(key), int) for key in counters):
             raise ValueError("RabbitMQ queue counters are missing")
+
         return {
             "checked_at": datetime.now(UTC).isoformat(),
             "queue": self.settings.task_queue_name,
@@ -203,7 +312,7 @@ class ToolContext:
             "checked_at": datetime.now(UTC).isoformat(),
             "window": "1 minute",
             "metrics": results,
-            "note": "Пустая серия означает отсутствие данных, не нулевую нагрузку.",
+            "note": "Пустая серия означает отсутствие данных.",
         }
 
     async def recent_logs(
@@ -241,7 +350,8 @@ class ToolContext:
 
     async def submit_complaint(self, text: str) -> dict[str, Any]:
         if self.submitted is not None:
-            return {**self.submitted, "note": "В этом сообщении жалоба уже отправлена."}
+            return {**self.submitted, "note": "Жалоба уже отправлена."}
+
         task_id = uuid5(NAMESPACE_URL, f"cfpb-agent:{self.request_id}")
         payload = TaskRequest(text=text, task_id=task_id)
         task = TaskMessage(**payload.model_dump())
@@ -250,7 +360,7 @@ class ToolContext:
         self.submitted = {
             "status": "accepted",
             "task_id": str(task_id),
-            "note": "Брокер подтвердил приём. Это ещё не результат классификации.",
+            "note": "Брокер подтвердил приём. Результат появится в базе.",
         }
         return self.submitted
 

@@ -57,9 +57,10 @@ services:
       AGENT_RABBITMQ_MANAGEMENT_URL: http://rabbitmq:15672
       AGENT_PROMETHEUS_URL: http://prometheus:9090
       AGENT_LOKI_URL: http://loki:3100
+      AGENT_OPS_URL: ${AGENT_OPS_URL:-}
       <<: *task-environment
     ports:
-      - "8080:8000"
+      - "${AGENT_APP_BIND:-0.0.0.0}:8080:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -67,8 +68,7 @@ services:
         condition: service_completed_successfully
       rabbitmq:
         condition: service_healthy
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
     healthcheck:
       test:
         [
@@ -91,6 +91,36 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  agent-ops:
+    profiles: [agent-ops]
+    build:
+      context: .
+      target: ops
+    image: cfpb-agent-ops:local
+    environment:
+      COMPOSE_PROJECT_NAME: ${COMPOSE_PROJECT_NAME}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_MODEL_NAME: ${MLFLOW_MODEL_NAME:-cfpb-complaint-classifier}
+      MLFLOW_MODEL_ALIAS: ${MLFLOW_MODEL_ALIAS:-champion}
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "10"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "1"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [agent-control]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8002/healthz', timeout=2)
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   worker:
     labels: {pipeline.logs: "true"}
@@ -215,8 +245,7 @@ services:
     depends_on:
       mlflow:
         condition: service_healthy
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
 
   training:
     image: cfpb-training:local
@@ -246,8 +275,7 @@ services:
     depends_on:
       mlflow:
         condition: service_healthy
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
 
   postgres:
     image: postgres:16.10-alpine
@@ -259,8 +287,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d cfpb"]
       interval: 5s
@@ -285,8 +312,7 @@ services:
       POSTGRES_PASSWORD: ${MLFLOW_DB_PASSWORD:-mlflow}
     volumes:
       - mlflow-db-data:/var/lib/postgresql/data
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U mlflow -d mlflow"]
       interval: 5s
@@ -307,8 +333,7 @@ services:
       - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
     volumes:
       - minio-data:/data
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
     healthcheck:
       test:
         ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9000/minio/health/live', timeout=2)"]
@@ -330,8 +355,7 @@ services:
     depends_on:
       minio:
         condition: service_healthy
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
 
   mlflow:
     build:
@@ -363,8 +387,7 @@ services:
         condition: service_healthy
       minio-init:
         condition: service_completed_successfully
-    networks:
-      - cfpb
+    networks: [cfpb, agent-control]
     healthcheck:
       test:
         ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=2)"]
@@ -485,3 +508,5 @@ volumes:
 networks:
   cfpb:
     driver: bridge
+  agent-control:
+    internal: true
