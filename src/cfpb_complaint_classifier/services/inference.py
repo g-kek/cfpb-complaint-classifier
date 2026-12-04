@@ -7,7 +7,7 @@ import mlflow.sklearn
 from mlflow import MlflowClient
 from sklearn.pipeline import Pipeline
 
-from cfpb_complaint_classifier.core.config import Settings, get_settings
+from cfpb_complaint_classifier.core.config import Settings
 
 logger = logging.getLogger(__name__)
 
@@ -68,16 +68,4 @@ def load_registered_model(settings: Settings) -> LoadedModel:
     )
     return LoadedModel(
         pipeline=pipeline, name=settings.mlflow_model_name, version=version
-    )
-
-
-if __name__ == "__main__":
-    settings = get_settings()
-    from cfpb_complaint_classifier.core.logging import setup_logging
-
-    setup_logging(settings.log_level)
-    version = resolve_model_version(settings)
-    logger.info(
-        "model_ready",
-        extra={"fields": {"alias": settings.mlflow_model_alias, "version": version}},
     )

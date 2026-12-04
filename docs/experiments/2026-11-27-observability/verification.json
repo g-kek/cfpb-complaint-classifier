@@ -1,0 +1,311 @@
+{
+  "captured_at_utc": "2026-11-27T16:53:38.363198+00:00",
+  "docker_memory_bytes": 2069258240,
+  "test_suite": {
+    "passed": 83,
+    "integration_deselected": 9,
+    "coverage_percent": 87.4
+  },
+  "one_worker": {
+    "source_rate": [
+      {
+        "metric": {},
+        "value": [
+          1795798008.597,
+          "1.9634935641044287"
+        ]
+      }
+    ],
+    "worker_rate": [
+      {
+        "metric": {},
+        "value": [
+          1795798008.604,
+          "1.9634935641044287"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "name": "Очередь заполнена более чем на 90%",
+        "state": "firing"
+      },
+      {
+        "name": "В DLQ есть сообщения",
+        "state": "inactive"
+      }
+    ],
+    "sample_task": "51b24abe-a63d-5f3d-9f37-ff965c65ad5d",
+    "sample_trace": "a53f46c2939d0f5f3b81bcf73840d0ca",
+    "trace_response_keys": [
+      "batches"
+    ]
+  },
+  "two_workers": {
+    "sum(rate(pipeline_source_published_total[1m]))": [
+      {
+        "metric": {},
+        "value": [
+          1795798144.931,
+          "3.8545454545454545"
+        ]
+      }
+    ],
+    "sum by (instance) (rate(pipeline_worker_processed_total{result=\"ok\"}[1m]))": [
+      {
+        "metric": {
+          "instance": "b0823bce816c"
+        },
+        "value": [
+          1795798144.945,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "instance": "193b94672b98"
+        },
+        "value": [
+          1795798144.945,
+          "1.9636363636363636"
+        ]
+      },
+      {
+        "metric": {
+          "instance": "19509c5c7273"
+        },
+        "value": [
+          1795798144.945,
+          "1.9636363636363636"
+        ]
+      }
+    ],
+    "sample_trace_spans": [
+      "source.task",
+      "publish",
+      "process",
+      "inference",
+      "db.save_result"
+    ],
+    "api_503_log_count": 1,
+    "api_503_trace": "eabca29bfb7d77a46b5823d04124b34a"
+  },
+  "successful_api_trace": {
+    "task_id": "55ab37ca-32d6-45af-9f06-e26c2695fa55",
+    "trace_id": "30574b53057b3a4e60f2fec04f058045",
+    "spans": [
+      "POST /api/v1/tasks",
+      "publish",
+      "process",
+      "inference",
+      "db.save_result"
+    ],
+    "services": [
+      "api",
+      "worker"
+    ]
+  },
+  "poison": {
+    "task_id": "d425aef7-e9b0-422f-9a7a-5bc800f3afd3",
+    "trace_id": "6cf4c794c6bb96b9fa986d2296701dc8",
+    "events": [
+      [
+        "task_started",
+        3
+      ],
+      [
+        "task_failed",
+        3
+      ],
+      [
+        "task_dlq",
+        3
+      ],
+      [
+        "task_started",
+        2
+      ],
+      [
+        "task_failed",
+        2
+      ],
+      [
+        "task_started",
+        1
+      ],
+      [
+        "task_failed",
+        1
+      ]
+    ],
+    "alerts": [
+      {
+        "name": "Очередь заполнена более чем на 90%",
+        "state": "inactive"
+      },
+      {
+        "name": "В DLQ есть сообщения",
+        "state": "firing"
+      }
+    ]
+  },
+  "without_collectors": {
+    "post_status": 202,
+    "result_saved": true,
+    "task_id": "9e6033d6-9abd-4ea8-a7c1-14327bed54fc"
+  },
+  "graceful_shutdown": {
+    "workers": 2,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "oom_killed": [
+      false,
+      false
+    ]
+  },
+  "containers": [
+    {
+      "name": "cfpb-complaint-classifier-app-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 1073741824
+    },
+    {
+      "name": "cfpb-complaint-classifier-collector-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 134217728
+    },
+    {
+      "name": "cfpb-complaint-classifier-db-init-1",
+      "status": "exited",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 0
+    },
+    {
+      "name": "cfpb-complaint-classifier-grafana-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 301989888
+    },
+    {
+      "name": "cfpb-complaint-classifier-loki-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 335544320
+    },
+    {
+      "name": "cfpb-complaint-classifier-metrics-collector-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 134217728
+    },
+    {
+      "name": "cfpb-complaint-classifier-minio-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 0
+    },
+    {
+      "name": "cfpb-complaint-classifier-minio-init-1",
+      "status": "exited",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 0
+    },
+    {
+      "name": "cfpb-complaint-classifier-mlflow-1",
+      "status": "exited",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 536870912
+    },
+    {
+      "name": "cfpb-complaint-classifier-mlflow-db-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 0
+    },
+    {
+      "name": "cfpb-complaint-classifier-model-check-1",
+      "status": "exited",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 536870912
+    },
+    {
+      "name": "cfpb-complaint-classifier-postgres-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 536870912
+    },
+    {
+      "name": "cfpb-complaint-classifier-prometheus-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 234881024
+    },
+    {
+      "name": "cfpb-complaint-classifier-rabbitmq-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 0
+    },
+    {
+      "name": "cfpb-complaint-classifier-tempo-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 268435456
+    },
+    {
+      "name": "cfpb-complaint-classifier-vector-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 134217728
+    },
+    {
+      "name": "cfpb-complaint-classifier-worker-1",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 1073741824
+    },
+    {
+      "name": "cfpb-complaint-classifier-worker-2",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 1073741824
+    },
+    {
+      "name": "demo-source",
+      "status": "running",
+      "exit_code": 0,
+      "oom_killed": false,
+      "memory_limit_bytes": 0
+    }
+  ],
+  "memory_snapshot_total_mib": 923.264,
+  "cleanup": {
+    "test_sources_stopped": true,
+    "own_poison_message_removed_from_dlq": true,
+    "workers_left_running": 2,
+    "mlflow_stopped_intentionally": true,
+    "git_commit_or_push_performed": false
+  }
+}

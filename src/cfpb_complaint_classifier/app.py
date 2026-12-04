@@ -9,7 +9,8 @@ from opentelemetry.trace import SpanKind, StatusCode
 from starlette.responses import Response
 
 from cfpb_complaint_classifier import telemetry
-from cfpb_complaint_classifier.api import health, process, version
+from cfpb_complaint_classifier.agent.service import AgentService
+from cfpb_complaint_classifier.api import agent, health, process, version
 from cfpb_complaint_classifier.core.config import get_settings
 from cfpb_complaint_classifier.core.logging import setup_logging, task_context
 from cfpb_complaint_classifier.core.version import get_application_version
@@ -26,6 +27,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     telemetry.configure(settings, "api")
     app.state.settings = settings
     app.state.db_engine = create_engine(settings)
+    app.state.agent_service = AgentService(settings)
     try:
         async with create_broker(settings) as broker:
             await declare_topology(broker, settings)
@@ -36,6 +38,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             finally:
                 logger.info("shutdown_started")
     finally:
+        await app.state.agent_service.close()
         await app.state.db_engine.dispose()
         logger.info("shutdown_completed")
 
@@ -98,6 +101,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(version.router)
     app.include_router(process.router)
+    app.include_router(agent.router)
     return app
 
 
