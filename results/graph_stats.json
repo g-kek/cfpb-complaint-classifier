@@ -1,0 +1,28 @@
+{
+  "ner_graph": {
+    "builder": "spacy-ner",
+    "llm_prompt_tokens": 0,
+    "llm_completion_tokens": 0,
+    "raw_mentions": 70401,
+    "valid_mentions": 70250,
+    "surface_forms": 19869,
+    "surname_merges": 461,
+    "canonical_entities": 19369,
+    "relations": 52450,
+    "chunks": 6109,
+    "articles": 609,
+    "sources": 49,
+    "dates": 61,
+    "nodes": 26197,
+    "edges": 111619
+  },
+  "llm_extraction": {
+    "windows_done": 339,
+    "windows_total": 1501,
+    "prompt_tokens": 360866,
+    "completion_tokens": 112813,
+    "entities": 7420,
+    "relations": 4282,
+    "projected_total_tokens": 2097322
+  }
+}

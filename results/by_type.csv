@@ -1,0 +1,430 @@
+method,k,qtype,recall,hit,full,mrr,evidence,tokens
+BM25,1,comparison_query,0.3639,0.7646,0.0,0.7646,0.2538,350.4073
+BM25,1,inference_query,0.2501,0.7496,0.0,0.7496,0.174,362.5972
+BM25,1,temporal_query,0.3321,0.7672,0.0,0.7672,0.1789,359.3995
+BM25,2,comparison_query,0.5175,0.8497,0.2003,0.8072,0.3868,608.0067
+BM25,2,inference_query,0.3727,0.8476,0.049,0.7986,0.2653,623.6883
+BM25,2,temporal_query,0.4685,0.8505,0.1348,0.8088,0.2941,608.5907
+BM25,3,comparison_query,0.6018,0.9098,0.3105,0.8272,0.4733,857.8381
+BM25,3,inference_query,0.454,0.9212,0.0893,0.8231,0.3268,882.4588
+BM25,3,temporal_query,0.5335,0.8824,0.2157,0.8194,0.3611,848.0368
+BM25,4,comparison_query,0.6589,0.9399,0.3873,0.8347,0.5331,1107.4374
+BM25,4,inference_query,0.5055,0.9457,0.1296,0.8292,0.3727,1136.7233
+BM25,4,temporal_query,0.5809,0.9191,0.2574,0.8286,0.4024,1095.3333
+BM25,5,comparison_query,0.6934,0.9533,0.4407,0.8374,0.5748,1352.9599
+BM25,5,inference_query,0.5426,0.9615,0.1559,0.8324,0.4059,1390.8774
+BM25,5,temporal_query,0.6172,0.9338,0.3162,0.8316,0.4404,1342.0392
+BM25,6,comparison_query,0.7407,0.9649,0.5159,0.8393,0.6205,1599.6127
+BM25,6,inference_query,0.5772,0.9685,0.1909,0.8336,0.4333,1643.8319
+BM25,6,temporal_query,0.652,0.9387,0.3603,0.8324,0.4812,1582.8603
+BM25,8,comparison_query,0.8024,0.9766,0.6177,0.841,0.6864,2092.0267
+BM25,8,inference_query,0.6318,0.986,0.2312,0.836,0.4853,2150.8809
+BM25,8,temporal_query,0.7026,0.9608,0.424,0.8354,0.5306,2073.277
+BM25,10,comparison_query,0.84,0.99,0.6761,0.8424,0.7184,2583.2638
+BM25,10,inference_query,0.6788,0.9912,0.2925,0.8365,0.5323,2653.8476
+BM25,10,temporal_query,0.7606,0.9828,0.5025,0.8377,0.5711,2558.5662
+BM25,12,comparison_query,0.8662,0.9967,0.7245,0.843,0.7451,3076.6811
+BM25,12,inference_query,0.7106,0.9947,0.3275,0.8368,0.5607,3154.5972
+BM25,12,temporal_query,0.7843,0.9828,0.5392,0.8377,0.6091,3045.7304
+BM25,15,comparison_query,0.8854,0.9983,0.7579,0.8431,0.7802,3810.015
+BM25,15,inference_query,0.7548,0.9982,0.3905,0.8371,0.6033,3909.1121
+BM25,15,temporal_query,0.8019,0.9853,0.5662,0.8379,0.6524,3770.2132
+BM25,20,comparison_query,0.9082,1.0,0.8063,0.8432,0.828,5038.4007
+BM25,20,inference_query,0.8001,0.9982,0.4694,0.8371,0.6629,5162.3678
+BM25,20,temporal_query,0.8566,0.9877,0.6814,0.838,0.7177,4974.6201
+Dense bge-base,1,comparison_query,0.323,0.6878,0.0,0.6878,0.1536,338.3272
+Dense bge-base,1,inference_query,0.2175,0.6567,0.0,0.6567,0.0768,310.394
+Dense bge-base,1,temporal_query,0.3039,0.7132,0.0,0.7132,0.1054,316.5123
+Dense bge-base,2,comparison_query,0.4238,0.783,0.0985,0.7354,0.2487,586.9699
+Dense bge-base,2,inference_query,0.2985,0.7706,0.021,0.7137,0.1261,562.4501
+Dense bge-base,2,temporal_query,0.4114,0.8064,0.0833,0.7598,0.1634,548.4657
+Dense bge-base,3,comparison_query,0.4969,0.8514,0.1753,0.7582,0.3186,833.0601
+Dense bge-base,3,inference_query,0.3381,0.8284,0.028,0.7329,0.1725,811.1524
+Dense bge-base,3,temporal_query,0.4939,0.848,0.174,0.7737,0.2116,783.3088
+Dense bge-base,4,comparison_query,0.5484,0.8932,0.227,0.7686,0.3767,1070.7613
+Dense bge-base,4,inference_query,0.3774,0.8616,0.0455,0.7412,0.2036,1059.6778
+Dense bge-base,4,temporal_query,0.538,0.8897,0.2034,0.7841,0.2639,1011.2696
+Dense bge-base,5,comparison_query,0.5824,0.9032,0.2755,0.7706,0.4126,1309.5776
+Dense bge-base,5,inference_query,0.4206,0.8897,0.0718,0.7468,0.2307,1307.8581
+Dense bge-base,5,temporal_query,0.5694,0.9118,0.2304,0.7885,0.2974,1249.5515
+Dense bge-base,6,comparison_query,0.6124,0.9182,0.3155,0.7731,0.4494,1548.5626
+Dense bge-base,6,inference_query,0.4527,0.9159,0.0893,0.7512,0.2599,1556.2224
+Dense bge-base,6,temporal_query,0.594,0.9216,0.2549,0.7902,0.3272,1486.3113
+Dense bge-base,8,comparison_query,0.6683,0.9332,0.4023,0.7752,0.4955,2032.5225
+Dense bge-base,8,inference_query,0.5198,0.944,0.1419,0.7551,0.3179,2049.7916
+Dense bge-base,8,temporal_query,0.6401,0.9338,0.3284,0.7919,0.3819,1962.049
+Dense bge-base,10,comparison_query,0.7028,0.9382,0.4708,0.7757,0.5434,2510.4157
+Dense bge-base,10,inference_query,0.5714,0.9615,0.1874,0.7569,0.3562,2543.7951
+Dense bge-base,10,temporal_query,0.6793,0.9485,0.3848,0.7934,0.4338,2430.7426
+Dense bge-base,12,comparison_query,0.7407,0.9549,0.5275,0.7771,0.5879,2987.8013
+Dense bge-base,12,inference_query,0.6042,0.9772,0.2119,0.7583,0.3892,3035.6287
+Dense bge-base,12,temporal_query,0.7063,0.9559,0.424,0.794,0.4767,2897.027
+Dense bge-base,15,comparison_query,0.7805,0.9716,0.5843,0.7783,0.6405,3704.8998
+Dense bge-base,15,inference_query,0.6435,0.9842,0.2434,0.7588,0.4241,3764.4186
+Dense bge-base,15,temporal_query,0.7443,0.973,0.4779,0.7953,0.5441,3607.6054
+Dense bge-base,20,comparison_query,0.813,0.9816,0.6394,0.7789,0.6948,4902.8932
+Dense bge-base,20,inference_query,0.7017,0.9912,0.296,0.7592,0.4861,4975.0315
+Dense bge-base,20,temporal_query,0.7835,0.9853,0.5343,0.796,0.6013,4795.9877
+Graph PPR only,1,comparison_query,0.2373,0.4925,0.0,0.4925,0.0938,354.2871
+Graph PPR only,1,inference_query,0.0953,0.2837,0.0,0.2837,0.0382,363.4623
+Graph PPR only,1,temporal_query,0.1246,0.277,0.0,0.277,0.0466,371.0784
+Graph PPR only,2,comparison_query,0.3389,0.6344,0.0651,0.5634,0.1736,617.7763
+Graph PPR only,2,inference_query,0.1341,0.3485,0.0105,0.3161,0.0571,614.0298
+Graph PPR only,2,temporal_query,0.2798,0.549,0.0441,0.413,0.1213,641.7549
+Graph PPR only,3,comparison_query,0.3984,0.6861,0.1285,0.5807,0.2173,873.8731
+Graph PPR only,3,inference_query,0.1621,0.4046,0.0175,0.3348,0.0752,870.4869
+Graph PPR only,3,temporal_query,0.3668,0.6495,0.1152,0.4465,0.1658,901.2525
+Graph PPR only,4,comparison_query,0.4444,0.7396,0.1703,0.594,0.2526,1128.3289
+Graph PPR only,4,inference_query,0.1753,0.4256,0.021,0.34,0.0927,1121.6637
+Graph PPR only,4,temporal_query,0.4571,0.7794,0.1765,0.479,0.212,1160.4926
+Graph PPR only,5,comparison_query,0.4741,0.7679,0.2053,0.5997,0.288,1378.0601
+Graph PPR only,5,inference_query,0.1881,0.4501,0.0263,0.345,0.1054,1370.7881
+Graph PPR only,5,temporal_query,0.4922,0.8064,0.2181,0.4844,0.252,1405.4436
+Graph PPR only,6,comparison_query,0.5103,0.8097,0.2387,0.6067,0.3267,1624.2354
+Graph PPR only,6,inference_query,0.2112,0.4781,0.0333,0.3496,0.1205,1614.0718
+Graph PPR only,6,temporal_query,0.5441,0.8775,0.25,0.4962,0.2872,1654.9608
+Graph PPR only,8,comparison_query,0.5623,0.8464,0.3038,0.6115,0.3829,2125.3973
+Graph PPR only,8,inference_query,0.2253,0.4869,0.042,0.3507,0.1448,2113.9457
+Graph PPR only,8,temporal_query,0.6119,0.9142,0.3284,0.5013,0.3603,2153.7328
+Graph PPR only,10,comparison_query,0.596,0.8648,0.3422,0.6135,0.4224,2624.1285
+Graph PPR only,10,inference_query,0.2468,0.5044,0.0525,0.3527,0.1531,2610.4834
+Graph PPR only,10,temporal_query,0.6491,0.9436,0.3652,0.5045,0.4175,2650.701
+Graph PPR only,12,comparison_query,0.6324,0.8815,0.3923,0.6149,0.4585,3119.6528
+Graph PPR only,12,inference_query,0.263,0.5219,0.0613,0.3542,0.1636,3112.669
+Graph PPR only,12,temporal_query,0.6863,0.9485,0.4142,0.505,0.4616,3141.3922
+Graph PPR only,15,comparison_query,0.6692,0.8998,0.4374,0.6163,0.5022,3864.4307
+Graph PPR only,15,inference_query,0.2897,0.5552,0.0683,0.3566,0.1785,3831.275
+Graph PPR only,15,temporal_query,0.7345,0.9583,0.4755,0.5057,0.5453,3858.9289
+Graph PPR only,20,comparison_query,0.7321,0.9349,0.5225,0.6183,0.5715,5094.0117
+Graph PPR only,20,inference_query,0.3152,0.5674,0.0806,0.3573,0.1996,5055.718
+Graph PPR only,20,temporal_query,0.7864,0.9804,0.549,0.507,0.6262,5061.4975
+GraphRAG + 1 sent/doc,1,comparison_query,0.3801,0.8013,0.0,0.8013,0.1664,151.4975
+GraphRAG + 1 sent/doc,1,inference_query,0.2626,0.7881,0.0,0.7881,0.136,163.993
+GraphRAG + 1 sent/doc,1,temporal_query,0.3987,0.9289,0.0,0.9289,0.096,166.4902
+GraphRAG + 1 sent/doc,2,comparison_query,0.6725,0.9048,0.4391,0.8531,0.2899,221.0601
+GraphRAG + 1 sent/doc,2,inference_query,0.4536,0.9194,0.0771,0.8538,0.2202,235.5254
+GraphRAG + 1 sent/doc,2,temporal_query,0.723,0.9902,0.3946,0.9596,0.1777,238.2475
+GraphRAG + 1 sent/doc,3,comparison_query,0.7844,0.9499,0.6077,0.8681,0.3431,291.8798
+GraphRAG + 1 sent/doc,3,inference_query,0.5616,0.951,0.1629,0.8643,0.2665,306.4116
+GraphRAG + 1 sent/doc,3,temporal_query,0.8235,0.9975,0.5613,0.962,0.2092,308.8064
+GraphRAG + 1 sent/doc,4,comparison_query,0.85,0.9666,0.7129,0.8723,0.3628,363.1486
+GraphRAG + 1 sent/doc,4,inference_query,0.641,0.979,0.2609,0.8713,0.3001,378.0088
+GraphRAG + 1 sent/doc,4,temporal_query,0.8619,1.0,0.625,0.9626,0.2132,379.8627
+GraphRAG + 1 sent/doc,5,comparison_query,0.9012,0.985,0.8063,0.876,0.3765,433.6144
+GraphRAG + 1 sent/doc,5,inference_query,0.7015,0.993,0.3363,0.8741,0.3222,447.683
+GraphRAG + 1 sent/doc,5,temporal_query,0.8889,1.0,0.6912,0.9626,0.2173,450.1078
+GraphRAG + 1 sent/doc,6,comparison_query,0.9221,0.9933,0.8381,0.8774,0.3815,503.2671
+GraphRAG + 1 sent/doc,6,inference_query,0.7415,0.9965,0.387,0.8747,0.3377,518.3082
+GraphRAG + 1 sent/doc,6,temporal_query,0.9016,1.0,0.7255,0.9626,0.2173,518.3113
+GraphRAG + 1 sent/doc,8,comparison_query,0.9482,1.0,0.8848,0.8783,0.3907,644.1569
+GraphRAG + 1 sent/doc,8,inference_query,0.8123,1.0,0.5061,0.8751,0.3614,657.6918
+GraphRAG + 1 sent/doc,8,temporal_query,0.9187,1.0,0.7696,0.9626,0.2202,654.0882
+GraphRAG + 1 sent/doc,10,comparison_query,0.9619,1.0,0.9098,0.8783,0.3959,781.8497
+GraphRAG + 1 sent/doc,10,inference_query,0.8561,1.0,0.6095,0.8751,0.3767,797.6427
+GraphRAG + 1 sent/doc,10,temporal_query,0.9367,1.0,0.8162,0.9626,0.2226,791.0
+GraphRAG + 1 sent/doc,12,comparison_query,0.9841,1.0,0.9633,0.8783,0.3987,922.0367
+GraphRAG + 1 sent/doc,12,inference_query,0.8917,1.0,0.697,0.8751,0.3865,937.4133
+GraphRAG + 1 sent/doc,12,temporal_query,0.9469,1.0,0.8431,0.9626,0.2243,928.777
+GraphRAG + 1 sent/doc,15,comparison_query,0.9905,1.0,0.9783,0.8783,0.3996,1130.3456
+GraphRAG + 1 sent/doc,15,inference_query,0.92,1.0,0.7706,0.8751,0.3945,1148.7128
+GraphRAG + 1 sent/doc,15,temporal_query,0.9559,1.0,0.8701,0.9626,0.2259,1138.5907
+GraphRAG + 1 sent/doc,20,comparison_query,0.9969,1.0,0.9917,0.8783,0.4009,1475.2988
+GraphRAG + 1 sent/doc,20,inference_query,0.945,1.0,0.8406,0.8751,0.4041,1500.8564
+GraphRAG + 1 sent/doc,20,temporal_query,0.9616,1.0,0.8873,0.9626,0.2267,1492.6618
+GraphRAG + 2 sent/doc,1,comparison_query,0.3801,0.8013,0.0,0.8013,0.2259,185.7062
+GraphRAG + 2 sent/doc,1,inference_query,0.2626,0.7881,0.0,0.7881,0.1776,201.5499
+GraphRAG + 2 sent/doc,1,temporal_query,0.3987,0.9289,0.0,0.9289,0.1528,202.1789
+GraphRAG + 2 sent/doc,2,comparison_query,0.6725,0.9048,0.4391,0.8531,0.3951,290.6945
+GraphRAG + 2 sent/doc,2,inference_query,0.4536,0.9194,0.0771,0.8538,0.2987,310.042
+GraphRAG + 2 sent/doc,2,temporal_query,0.723,0.9902,0.3946,0.9596,0.2704,310.8897
+GraphRAG + 2 sent/doc,3,comparison_query,0.7844,0.9499,0.6077,0.8681,0.4569,396.4124
+GraphRAG + 2 sent/doc,3,inference_query,0.5616,0.951,0.1629,0.8643,0.3627,417.5639
+GraphRAG + 2 sent/doc,3,temporal_query,0.8235,0.9975,0.5613,0.962,0.319,417.7328
+GraphRAG + 2 sent/doc,4,comparison_query,0.85,0.9666,0.7129,0.8723,0.4869,501.818
+GraphRAG + 2 sent/doc,4,inference_query,0.641,0.979,0.2609,0.8713,0.4069,524.2627
+GraphRAG + 2 sent/doc,4,temporal_query,0.8619,1.0,0.625,0.9626,0.3325,524.2426
+GraphRAG + 2 sent/doc,5,comparison_query,0.9012,0.985,0.8063,0.876,0.5083,606.0217
+GraphRAG + 2 sent/doc,5,inference_query,0.7015,0.993,0.3363,0.8741,0.4372,629.359
+GraphRAG + 2 sent/doc,5,temporal_query,0.8889,1.0,0.6912,0.9626,0.3411,630.9608
+GraphRAG + 2 sent/doc,6,comparison_query,0.9221,0.9933,0.8381,0.8774,0.5178,709.8431
+GraphRAG + 2 sent/doc,6,inference_query,0.7415,0.9965,0.387,0.8747,0.4556,736.4466
+GraphRAG + 2 sent/doc,6,temporal_query,0.9016,1.0,0.7255,0.9626,0.3419,734.4412
+GraphRAG + 2 sent/doc,8,comparison_query,0.9482,1.0,0.8848,0.8783,0.5303,919.5242
+GraphRAG + 2 sent/doc,8,inference_query,0.8123,1.0,0.5061,0.8751,0.4888,946.7951
+GraphRAG + 2 sent/doc,8,temporal_query,0.9187,1.0,0.7696,0.9626,0.3448,939.8848
+GraphRAG + 2 sent/doc,10,comparison_query,0.9619,1.0,0.9098,0.8783,0.5367,1123.6344
+GraphRAG + 2 sent/doc,10,inference_query,0.8561,1.0,0.6095,0.8751,0.5101,1159.4378
+GraphRAG + 2 sent/doc,10,temporal_query,0.9367,1.0,0.8162,0.9626,0.348,1146.7868
+GraphRAG + 2 sent/doc,12,comparison_query,0.9841,1.0,0.9633,0.8783,0.5509,1330.6694
+GraphRAG + 2 sent/doc,12,inference_query,0.8917,1.0,0.697,0.8751,0.5267,1370.4886
+GraphRAG + 2 sent/doc,12,temporal_query,0.9469,1.0,0.8431,0.9626,0.3505,1357.5417
+GraphRAG + 2 sent/doc,15,comparison_query,0.9905,1.0,0.9783,0.8783,0.5545,1639.6344
+GraphRAG + 2 sent/doc,15,inference_query,0.92,1.0,0.7706,0.8751,0.5397,1689.7968
+GraphRAG + 2 sent/doc,15,temporal_query,0.9559,1.0,0.8701,0.9626,0.3529,1675.0735
+GraphRAG + 2 sent/doc,20,comparison_query,0.9969,1.0,0.9917,0.8783,0.5576,2154.6511
+GraphRAG + 2 sent/doc,20,inference_query,0.945,1.0,0.8406,0.8751,0.5528,2220.1208
+GraphRAG + 2 sent/doc,20,temporal_query,0.9616,1.0,0.8873,0.9626,0.3538,2210.6716
+GraphRAG + 2 sent/doc + null gate,1,comparison_query,0.3776,0.7963,0.0,0.7963,0.2243,184.1436
+GraphRAG + 2 sent/doc + null gate,1,inference_query,0.2599,0.7828,0.0,0.7828,0.175,200.676
+GraphRAG + 2 sent/doc + null gate,1,temporal_query,0.3901,0.9118,0.0,0.9118,0.1442,198.8407
+GraphRAG + 2 sent/doc + null gate,2,comparison_query,0.6683,0.8998,0.4357,0.8481,0.3926,288.2705
+GraphRAG + 2 sent/doc + null gate,2,inference_query,0.4501,0.9142,0.0753,0.8485,0.2952,308.5534
+GraphRAG + 2 sent/doc + null gate,2,temporal_query,0.7059,0.973,0.3775,0.9424,0.2569,305.8407
+GraphRAG + 2 sent/doc + null gate,3,comparison_query,0.7785,0.9416,0.6043,0.862,0.4527,393.1469
+GraphRAG + 2 sent/doc + null gate,3,inference_query,0.5572,0.9457,0.1594,0.859,0.3583,415.5219
+GraphRAG + 2 sent/doc + null gate,3,temporal_query,0.8064,0.9804,0.5441,0.9449,0.3056,410.7279
+GraphRAG + 2 sent/doc + null gate,4,comparison_query,0.8425,0.9583,0.7062,0.8662,0.4827,497.803
+GraphRAG + 2 sent/doc + null gate,4,inference_query,0.6366,0.9737,0.2574,0.866,0.4025,521.6445
+GraphRAG + 2 sent/doc + null gate,4,temporal_query,0.8448,0.9828,0.6078,0.9455,0.319,515.1912
+GraphRAG + 2 sent/doc + null gate,5,comparison_query,0.8937,0.9766,0.7997,0.8698,0.5042,601.0284
+GraphRAG + 2 sent/doc + null gate,5,inference_query,0.6972,0.9877,0.3327,0.8688,0.4329,626.1506
+GraphRAG + 2 sent/doc + null gate,5,temporal_query,0.8717,0.9828,0.674,0.9455,0.3276,619.9289
+GraphRAG + 2 sent/doc + null gate,6,comparison_query,0.9137,0.985,0.8297,0.8712,0.5128,704.1703
+GraphRAG + 2 sent/doc + null gate,6,inference_query,0.7372,0.9912,0.3835,0.8694,0.4513,732.6007
+GraphRAG + 2 sent/doc + null gate,6,temporal_query,0.8844,0.9828,0.7083,0.9455,0.3284,721.3015
+GraphRAG + 2 sent/doc + null gate,8,comparison_query,0.9399,0.9917,0.8765,0.8722,0.5253,912.212
+GraphRAG + 2 sent/doc + null gate,8,inference_query,0.8071,0.9947,0.5009,0.8699,0.4844,941.8949
+GraphRAG + 2 sent/doc + null gate,8,temporal_query,0.9016,0.9828,0.7525,0.9455,0.3313,922.7525
+GraphRAG + 2 sent/doc + null gate,10,comparison_query,0.9535,0.9917,0.9015,0.8722,0.5317,1114.606
+GraphRAG + 2 sent/doc + null gate,10,inference_query,0.8508,0.9947,0.6042,0.8699,0.5057,1153.5779
+GraphRAG + 2 sent/doc + null gate,10,temporal_query,0.9195,0.9828,0.799,0.9455,0.3346,1126.0686
+GraphRAG + 2 sent/doc + null gate,12,comparison_query,0.9758,0.9917,0.9549,0.8722,0.5459,1319.9917
+GraphRAG + 2 sent/doc + null gate,12,inference_query,0.8865,0.9947,0.6918,0.8699,0.5223,1363.4151
+GraphRAG + 2 sent/doc + null gate,12,temporal_query,0.9297,0.9828,0.826,0.9455,0.337,1332.375
+GraphRAG + 2 sent/doc + null gate,15,comparison_query,0.9822,0.9917,0.9699,0.8722,0.5495,1626.212
+GraphRAG + 2 sent/doc + null gate,15,inference_query,0.9148,0.9947,0.7653,0.8699,0.5353,1680.9702
+GraphRAG + 2 sent/doc + null gate,15,temporal_query,0.9387,0.9828,0.8529,0.9455,0.3395,1644.5686
+GraphRAG + 2 sent/doc + null gate,20,comparison_query,0.9886,0.9917,0.9833,0.8722,0.5526,2136.9616
+GraphRAG + 2 sent/doc + null gate,20,inference_query,0.9397,0.9947,0.8354,0.8699,0.5485,2208.6673
+GraphRAG + 2 sent/doc + null gate,20,temporal_query,0.9444,0.9828,0.8701,0.9455,0.3403,2171.2034
+GraphRAG + 4 sent/doc,1,comparison_query,0.3801,0.8013,0.0,0.8013,0.2752,255.1452
+GraphRAG + 4 sent/doc,1,inference_query,0.2626,0.7881,0.0,0.7881,0.2059,275.2154
+GraphRAG + 4 sent/doc,1,temporal_query,0.3987,0.9289,0.0,0.9289,0.1973,277.2745
+GraphRAG + 4 sent/doc,2,comparison_query,0.6725,0.9048,0.4391,0.8531,0.483,428.1352
+GraphRAG + 4 sent/doc,2,inference_query,0.4536,0.9194,0.0771,0.8538,0.3465,458.0736
+GraphRAG + 4 sent/doc,2,temporal_query,0.723,0.9902,0.3946,0.9596,0.3672,457.2426
+GraphRAG + 4 sent/doc,3,comparison_query,0.7844,0.9499,0.6077,0.8681,0.5637,603.2504
+GraphRAG + 4 sent/doc,3,inference_query,0.5616,0.951,0.1629,0.8643,0.4194,638.6112
+GraphRAG + 4 sent/doc,3,temporal_query,0.8235,0.9975,0.5613,0.962,0.4314,631.7623
+GraphRAG + 4 sent/doc,4,comparison_query,0.85,0.9666,0.7129,0.8723,0.6002,777.2938
+GraphRAG + 4 sent/doc,4,inference_query,0.641,0.979,0.2609,0.8713,0.4711,817.7933
+GraphRAG + 4 sent/doc,4,temporal_query,0.8619,1.0,0.625,0.9626,0.4526,810.8284
+GraphRAG + 4 sent/doc,5,comparison_query,0.9012,0.985,0.8063,0.876,0.6247,950.8614
+GraphRAG + 4 sent/doc,5,inference_query,0.7015,0.993,0.3363,0.8741,0.5118,994.331
+GraphRAG + 4 sent/doc,5,temporal_query,0.8889,1.0,0.6912,0.9626,0.4649,991.9436
+GraphRAG + 4 sent/doc,6,comparison_query,0.9221,0.9933,0.8381,0.8774,0.6372,1123.1987
+GraphRAG + 4 sent/doc,6,inference_query,0.7415,0.9965,0.387,0.8747,0.5374,1173.0701
+GraphRAG + 4 sent/doc,6,temporal_query,0.9016,1.0,0.7255,0.9626,0.469,1166.6054
+GraphRAG + 4 sent/doc,8,comparison_query,0.9482,1.0,0.8848,0.8783,0.6539,1470.0918
+GraphRAG + 4 sent/doc,8,inference_query,0.8123,1.0,0.5061,0.8751,0.5775,1525.6025
+GraphRAG + 4 sent/doc,8,temporal_query,0.9187,1.0,0.7696,0.9626,0.4739,1512.8333
+GraphRAG + 4 sent/doc,10,comparison_query,0.9619,1.0,0.9098,0.8783,0.6622,1812.5275
+GraphRAG + 4 sent/doc,10,inference_query,0.8561,1.0,0.6095,0.8751,0.6049,1883.1751
+GraphRAG + 4 sent/doc,10,temporal_query,0.9367,1.0,0.8162,0.9626,0.4783,1856.598
+GraphRAG + 4 sent/doc,12,comparison_query,0.9841,1.0,0.9633,0.8783,0.677,2157.4858
+GraphRAG + 4 sent/doc,12,inference_query,0.8917,1.0,0.697,0.8751,0.6246,2236.2925
+GraphRAG + 4 sent/doc,12,temporal_query,0.9469,1.0,0.8431,0.9626,0.4816,2210.5319
+GraphRAG + 4 sent/doc,15,comparison_query,0.9905,1.0,0.9783,0.8783,0.682,2675.6444
+GraphRAG + 4 sent/doc,15,inference_query,0.92,1.0,0.7706,0.8751,0.6411,2775.7758
+GraphRAG + 4 sent/doc,15,temporal_query,0.9559,1.0,0.8701,0.9626,0.4841,2747.2672
+GraphRAG + 4 sent/doc,20,comparison_query,0.9969,1.0,0.9917,0.8783,0.6859,3541.793
+GraphRAG + 4 sent/doc,20,inference_query,0.945,1.0,0.8406,0.8751,0.6573,3669.7408
+GraphRAG + 4 sent/doc,20,temporal_query,0.9616,1.0,0.8873,0.9626,0.4849,3648.3015
+GraphRAG + null gate,1,comparison_query,0.3776,0.7963,0.0,0.7963,0.2674,346.4057
+GraphRAG + null gate,1,inference_query,0.2599,0.7828,0.0,0.7828,0.1766,359.2767
+GraphRAG + null gate,1,temporal_query,0.3901,0.9118,0.0,0.9118,0.2116,350.9583
+GraphRAG + null gate,2,comparison_query,0.6683,0.8998,0.4357,0.8481,0.4524,613.7663
+GraphRAG + null gate,2,inference_query,0.4501,0.9142,0.0753,0.8485,0.2874,626.9492
+GraphRAG + null gate,2,temporal_query,0.7059,0.973,0.3775,0.9424,0.3734,613.0368
+GraphRAG + null gate,3,comparison_query,0.7785,0.9416,0.6043,0.862,0.5186,880.2654
+GraphRAG + null gate,3,inference_query,0.5572,0.9457,0.1594,0.859,0.3473,895.4151
+GraphRAG + null gate,3,temporal_query,0.8064,0.9804,0.5441,0.9449,0.4203,876.1569
+GraphRAG + null gate,4,comparison_query,0.8425,0.9583,0.7062,0.8662,0.5545,1146.5609
+GraphRAG + null gate,4,inference_query,0.6366,0.9737,0.2574,0.866,0.3898,1163.8774
+GraphRAG + null gate,4,temporal_query,0.8448,0.9828,0.6078,0.9455,0.4322,1134.3113
+GraphRAG + null gate,5,comparison_query,0.8937,0.9766,0.7997,0.8698,0.5785,1407.394
+GraphRAG + null gate,5,inference_query,0.6972,0.9877,0.3327,0.8688,0.4167,1432.3853
+GraphRAG + null gate,5,temporal_query,0.8717,0.9828,0.674,0.9455,0.444,1395.9093
+GraphRAG + null gate,6,comparison_query,0.9137,0.985,0.8297,0.8712,0.589,1668.8748
+GraphRAG + null gate,6,inference_query,0.7372,0.9912,0.3835,0.8694,0.4368,1697.9492
+GraphRAG + null gate,6,temporal_query,0.8844,0.9828,0.7083,0.9455,0.4493,1652.5858
+GraphRAG + null gate,8,comparison_query,0.9399,0.9917,0.8765,0.8722,0.6068,2185.4691
+GraphRAG + null gate,8,inference_query,0.8071,0.9947,0.5009,0.8699,0.4705,2231.0228
+GraphRAG + null gate,8,temporal_query,0.9016,0.9828,0.7525,0.9455,0.4567,2167.3039
+GraphRAG + null gate,10,comparison_query,0.9535,0.9917,0.9015,0.8722,0.6127,2708.1235
+GraphRAG + null gate,10,inference_query,0.8508,0.9947,0.6042,0.8699,0.4902,2762.0578
+GraphRAG + null gate,10,temporal_query,0.9195,0.9828,0.799,0.9455,0.462,2684.9559
+GraphRAG + null gate,12,comparison_query,0.9758,0.9917,0.9549,0.8722,0.6319,3229.0985
+GraphRAG + null gate,12,inference_query,0.8865,0.9947,0.6918,0.8699,0.5082,3290.944
+GraphRAG + null gate,12,temporal_query,0.9297,0.9828,0.826,0.9455,0.4681,3198.9926
+GraphRAG + null gate,15,comparison_query,0.9822,0.9917,0.9699,0.8722,0.6341,4016.601
+GraphRAG + null gate,15,inference_query,0.9148,0.9947,0.7653,0.8699,0.5191,4084.0473
+GraphRAG + null gate,15,temporal_query,0.9387,0.9828,0.8529,0.9455,0.4714,3973.7966
+GraphRAG + null gate,20,comparison_query,0.9886,0.9917,0.9833,0.8722,0.6361,5317.3873
+GraphRAG + null gate,20,inference_query,0.9397,0.9947,0.8354,0.8699,0.5266,5404.7723
+GraphRAG + null gate,20,temporal_query,0.9444,0.9828,0.8701,0.9455,0.4722,5257.0074
+GraphRAG hybrid,1,comparison_query,0.3801,0.8013,0.0,0.8013,0.2699,349.394
+GraphRAG hybrid,1,inference_query,0.2626,0.7881,0.0,0.7881,0.1792,361.0578
+GraphRAG hybrid,1,temporal_query,0.3987,0.9289,0.0,0.9289,0.219,356.8529
+GraphRAG hybrid,2,comparison_query,0.6725,0.9048,0.4391,0.8531,0.4558,619.0484
+GraphRAG hybrid,2,inference_query,0.4536,0.9194,0.0771,0.8538,0.2909,630.1489
+GraphRAG hybrid,2,temporal_query,0.723,0.9902,0.3946,0.9596,0.3832,623.6446
+GraphRAG hybrid,3,comparison_query,0.7844,0.9499,0.6077,0.8681,0.5237,887.5008
+GraphRAG hybrid,3,inference_query,0.5616,0.951,0.1629,0.8643,0.3508,899.9895
+GraphRAG hybrid,3,temporal_query,0.8235,0.9975,0.5613,0.962,0.4301,890.9681
+GraphRAG hybrid,4,comparison_query,0.85,0.9666,0.7129,0.8723,0.5612,1155.793
+GraphRAG hybrid,4,inference_query,0.641,0.979,0.2609,0.8713,0.3933,1169.8459
+GraphRAG hybrid,4,temporal_query,0.8619,1.0,0.625,0.9626,0.442,1153.7279
+GraphRAG hybrid,5,comparison_query,0.9012,0.985,0.8063,0.876,0.5851,1418.9716
+GraphRAG hybrid,5,inference_query,0.7015,0.993,0.3363,0.8741,0.4202,1439.8336
+GraphRAG hybrid,5,temporal_query,0.8889,1.0,0.6912,0.9626,0.4538,1419.9755
+GraphRAG hybrid,6,comparison_query,0.9221,0.9933,0.8381,0.8774,0.5965,1682.2888
+GraphRAG hybrid,6,inference_query,0.7415,0.9965,0.387,0.8747,0.4403,1706.6708
+GraphRAG hybrid,6,temporal_query,0.9016,1.0,0.7255,0.9626,0.4592,1680.8873
+GraphRAG hybrid,8,comparison_query,0.9482,1.0,0.8848,0.8783,0.6144,2203.3639
+GraphRAG hybrid,8,inference_query,0.8123,1.0,0.5061,0.8751,0.474,2242.4834
+GraphRAG hybrid,8,temporal_query,0.9187,1.0,0.7696,0.9626,0.4665,2204.7475
+GraphRAG hybrid,10,comparison_query,0.9619,1.0,0.9098,0.8783,0.6202,2730.0083
+GraphRAG hybrid,10,inference_query,0.8561,1.0,0.6095,0.8751,0.4937,2776.2925
+GraphRAG hybrid,10,temporal_query,0.9367,1.0,0.8162,0.9626,0.4718,2730.8725
+GraphRAG hybrid,12,comparison_query,0.9841,1.0,0.9633,0.8783,0.6394,3255.2654
+GraphRAG hybrid,12,inference_query,0.8917,1.0,0.697,0.8751,0.5117,3307.8406
+GraphRAG hybrid,12,temporal_query,0.9469,1.0,0.8431,0.9626,0.4779,3254.1422
+GraphRAG hybrid,15,comparison_query,0.9905,1.0,0.9783,0.8783,0.6416,4049.2154
+GraphRAG hybrid,15,inference_query,0.92,1.0,0.7706,0.8751,0.5226,4105.2469
+GraphRAG hybrid,15,temporal_query,0.9559,1.0,0.8701,0.9626,0.4812,4042.0907
+GraphRAG hybrid,20,comparison_query,0.9969,1.0,0.9917,0.8783,0.6436,5361.3823
+GraphRAG hybrid,20,inference_query,0.945,1.0,0.8406,0.8751,0.5301,5432.9142
+GraphRAG hybrid,20,temporal_query,0.9616,1.0,0.8873,0.9626,0.482,5346.6544
+GraphRAG − date,1,comparison_query,0.3801,0.8013,0.0,0.8013,0.2699,349.394
+GraphRAG − date,1,inference_query,0.2626,0.7881,0.0,0.7881,0.1792,361.0578
+GraphRAG − date,1,temporal_query,0.3632,0.8382,0.0,0.8382,0.2055,356.0417
+GraphRAG − date,2,comparison_query,0.6725,0.9048,0.4391,0.8531,0.4558,619.0484
+GraphRAG − date,2,inference_query,0.4536,0.9194,0.0771,0.8538,0.2909,630.1489
+GraphRAG − date,2,temporal_query,0.6315,0.9485,0.3137,0.8934,0.3284,625.8333
+GraphRAG − date,3,comparison_query,0.7844,0.9499,0.6077,0.8681,0.5237,887.5008
+GraphRAG − date,3,inference_query,0.5616,0.951,0.1629,0.8643,0.3508,899.9895
+GraphRAG − date,3,temporal_query,0.7382,0.9853,0.4485,0.9056,0.3799,893.0343
+GraphRAG − date,4,comparison_query,0.85,0.9666,0.7129,0.8723,0.5612,1155.793
+GraphRAG − date,4,inference_query,0.641,0.979,0.2609,0.8713,0.3933,1169.8459
+GraphRAG − date,4,temporal_query,0.8113,0.9951,0.5637,0.9081,0.4154,1155.4877
+GraphRAG − date,5,comparison_query,0.9012,0.985,0.8063,0.876,0.5851,1418.9716
+GraphRAG − date,5,inference_query,0.7015,0.993,0.3363,0.8741,0.4202,1439.8336
+GraphRAG − date,5,temporal_query,0.8574,1.0,0.6422,0.9091,0.4424,1419.9118
+GraphRAG − date,6,comparison_query,0.9221,0.9933,0.8381,0.8774,0.5965,1682.2888
+GraphRAG − date,6,inference_query,0.7415,0.9965,0.387,0.8747,0.4403,1706.6708
+GraphRAG − date,6,temporal_query,0.8828,1.0,0.6912,0.9091,0.4542,1679.4461
+GraphRAG − date,8,comparison_query,0.9482,1.0,0.8848,0.8783,0.6144,2203.3639
+GraphRAG − date,8,inference_query,0.8123,1.0,0.5061,0.8751,0.474,2242.4834
+GraphRAG − date,8,temporal_query,0.9146,1.0,0.7623,0.9091,0.4661,2208.4436
+GraphRAG − date,10,comparison_query,0.9619,1.0,0.9098,0.8783,0.6202,2730.0083
+GraphRAG − date,10,inference_query,0.8561,1.0,0.6095,0.8751,0.4937,2776.2925
+GraphRAG − date,10,temporal_query,0.9355,1.0,0.8137,0.9091,0.473,2731.1471
+GraphRAG − date,12,comparison_query,0.9841,1.0,0.9633,0.8783,0.6394,3255.2654
+GraphRAG − date,12,inference_query,0.8917,1.0,0.697,0.8751,0.5117,3307.8406
+GraphRAG − date,12,temporal_query,0.9477,1.0,0.8456,0.9091,0.4779,3253.3064
+GraphRAG − date,15,comparison_query,0.9905,1.0,0.9783,0.8783,0.6416,4049.2154
+GraphRAG − date,15,inference_query,0.92,1.0,0.7706,0.8751,0.5226,4105.2469
+GraphRAG − date,15,temporal_query,0.9551,1.0,0.8676,0.9091,0.482,4041.6005
+GraphRAG − date,20,comparison_query,0.9969,1.0,0.9917,0.8783,0.6436,5361.3823
+GraphRAG − date,20,inference_query,0.945,1.0,0.8406,0.8751,0.5301,5432.9142
+GraphRAG − date,20,temporal_query,0.9624,1.0,0.8897,0.9091,0.4828,5352.4142
+GraphRAG − source,1,comparison_query,0.3625,0.7613,0.0,0.7613,0.2579,349.8881
+GraphRAG − source,1,inference_query,0.2531,0.7583,0.0,0.7583,0.1741,361.6585
+GraphRAG − source,1,temporal_query,0.3762,0.875,0.0,0.875,0.2079,358.0784
+GraphRAG − source,2,comparison_query,0.6294,0.8798,0.3823,0.8205,0.4285,620.2321
+GraphRAG − source,2,inference_query,0.4321,0.8949,0.0736,0.8266,0.2821,632.359
+GraphRAG − source,2,temporal_query,0.6679,0.9583,0.3505,0.9167,0.3399,624.8039
+GraphRAG − source,3,comparison_query,0.7362,0.9316,0.5359,0.8378,0.4953,888.9967
+GraphRAG − source,3,inference_query,0.5387,0.9352,0.1541,0.84,0.3395,902.993
+GraphRAG − source,3,temporal_query,0.7753,0.9779,0.5196,0.9232,0.3975,891.5833
+GraphRAG − source,4,comparison_query,0.7983,0.9533,0.6377,0.8432,0.5281,1161.6711
+GraphRAG − source,4,inference_query,0.6087,0.9702,0.2224,0.8488,0.3773,1174.1909
+GraphRAG − source,4,temporal_query,0.8256,0.9902,0.5882,0.9263,0.4212,1160.2672
+GraphRAG − source,5,comparison_query,0.8434,0.9733,0.7078,0.8472,0.549,1429.9249
+GraphRAG − source,5,inference_query,0.6605,0.9842,0.2767,0.8516,0.4013,1445.4939
+GraphRAG − source,5,temporal_query,0.8611,1.0,0.6642,0.9282,0.433,1431.7647
+GraphRAG − source,6,comparison_query,0.8709,0.985,0.7513,0.8492,0.5612,1697.2705
+GraphRAG − source,6,inference_query,0.7042,0.9895,0.3275,0.8525,0.4193,1716.289
+GraphRAG − source,6,temporal_query,0.8844,1.0,0.7157,0.9282,0.4412,1694.2328
+GraphRAG − source,8,comparison_query,0.8979,0.9967,0.798,0.8507,0.5796,2230.626
+GraphRAG − source,8,inference_query,0.7748,0.9965,0.4343,0.8535,0.4571,2254.7898
+GraphRAG − source,8,temporal_query,0.904,1.0,0.7549,0.9282,0.4526,2228.1593
+GraphRAG − source,10,comparison_query,0.9182,1.0,0.828,0.8511,0.591,2762.0033
+GraphRAG − source,10,inference_query,0.8241,1.0,0.5236,0.8539,0.4803,2796.2732
+GraphRAG − source,10,temporal_query,0.9314,1.0,0.8137,0.9282,0.4641,2752.8015
+GraphRAG − source,12,comparison_query,0.9377,1.0,0.8664,0.8511,0.606,3297.601
+GraphRAG − source,12,inference_query,0.8599,1.0,0.5989,0.8539,0.4961,3336.641
+GraphRAG − source,12,temporal_query,0.9473,1.0,0.8554,0.9282,0.4694,3280.2819
+GraphRAG − source,15,comparison_query,0.9847,1.0,0.9666,0.8511,0.6375,4093.2788
+GraphRAG − source,15,inference_query,0.9067,1.0,0.725,0.8539,0.5172,4142.6217
+GraphRAG − source,15,temporal_query,0.9657,1.0,0.902,0.9282,0.4788,4079.9142
+GraphRAG − source,20,comparison_query,0.9903,1.0,0.98,0.8511,0.6388,5419.4257
+GraphRAG − source,20,inference_query,0.9397,1.0,0.8214,0.8539,0.5296,5478.3415
+GraphRAG − source,20,temporal_query,0.98,1.0,0.9436,0.9282,0.4845,5393.0343
+Hybrid + doc dedup,1,comparison_query,0.3625,0.7613,0.0,0.7613,0.2579,349.8881
+Hybrid + doc dedup,1,inference_query,0.2531,0.7583,0.0,0.7583,0.1741,361.6585
+Hybrid + doc dedup,1,temporal_query,0.3407,0.7843,0.0,0.7843,0.1949,357.076
+Hybrid + doc dedup,2,comparison_query,0.6294,0.8798,0.3823,0.8205,0.4285,620.2321
+Hybrid + doc dedup,2,inference_query,0.4321,0.8949,0.0736,0.8266,0.2821,632.359
+Hybrid + doc dedup,2,temporal_query,0.5797,0.8676,0.2819,0.826,0.2986,626.2328
+Hybrid + doc dedup,3,comparison_query,0.7362,0.9316,0.5359,0.8378,0.4953,888.9967
+Hybrid + doc dedup,3,inference_query,0.5387,0.9352,0.1541,0.84,0.3395,902.993
+Hybrid + doc dedup,3,temporal_query,0.6789,0.9338,0.4069,0.848,0.3382,894.9706
+Hybrid + doc dedup,4,comparison_query,0.7983,0.9533,0.6377,0.8432,0.5281,1161.6711
+Hybrid + doc dedup,4,inference_query,0.6087,0.9702,0.2224,0.8488,0.3773,1174.1909
+Hybrid + doc dedup,4,temporal_query,0.7341,0.9583,0.4828,0.8542,0.3644,1165.3946
+Hybrid + doc dedup,5,comparison_query,0.8434,0.9733,0.7078,0.8472,0.549,1429.9249
+Hybrid + doc dedup,5,inference_query,0.6605,0.9842,0.2767,0.8516,0.4013,1445.4939
+Hybrid + doc dedup,5,temporal_query,0.7766,0.973,0.5564,0.8571,0.3897,1432.0711
+Hybrid + doc dedup,6,comparison_query,0.8709,0.985,0.7513,0.8492,0.5612,1697.2705
+Hybrid + doc dedup,6,inference_query,0.7042,0.9895,0.3275,0.8525,0.4193,1716.289
+Hybrid + doc dedup,6,temporal_query,0.8113,0.9779,0.6127,0.8579,0.3999,1695.4118
+Hybrid + doc dedup,8,comparison_query,0.8979,0.9967,0.798,0.8507,0.5796,2230.626
+Hybrid + doc dedup,8,inference_query,0.7748,0.9965,0.4343,0.8535,0.4571,2254.7898
+Hybrid + doc dedup,8,temporal_query,0.857,0.9877,0.6961,0.8593,0.4126,2228.4926
+Hybrid + doc dedup,10,comparison_query,0.9182,1.0,0.828,0.8511,0.591,2762.0033
+Hybrid + doc dedup,10,inference_query,0.8241,1.0,0.5236,0.8539,0.4803,2796.2732
+Hybrid + doc dedup,10,temporal_query,0.8938,0.9926,0.75,0.8598,0.4314,2752.9314
+Hybrid + doc dedup,12,comparison_query,0.9377,1.0,0.8664,0.8511,0.606,3297.601
+Hybrid + doc dedup,12,inference_query,0.8599,1.0,0.5989,0.8539,0.4961,3336.641
+Hybrid + doc dedup,12,temporal_query,0.9252,0.9975,0.8039,0.8603,0.4498,3283.3578
+Hybrid + doc dedup,15,comparison_query,0.9847,1.0,0.9666,0.8511,0.6375,4093.2788
+Hybrid + doc dedup,15,inference_query,0.9067,1.0,0.725,0.8539,0.5172,4142.6217
+Hybrid + doc dedup,15,temporal_query,0.9665,1.0,0.9044,0.8604,0.4788,4071.7475
+Hybrid + doc dedup,20,comparison_query,0.9903,1.0,0.98,0.8511,0.6388,5419.4257
+Hybrid + doc dedup,20,inference_query,0.9397,1.0,0.8214,0.8539,0.5296,5478.3415
+Hybrid + doc dedup,20,temporal_query,0.9808,1.0,0.9461,0.8604,0.4845,5394.3676
+Hybrid BM25+dense,1,comparison_query,0.3625,0.7613,0.0,0.7613,0.2579,349.8881
+Hybrid BM25+dense,1,inference_query,0.2531,0.7583,0.0,0.7583,0.1741,361.6585
+Hybrid BM25+dense,1,temporal_query,0.3407,0.7843,0.0,0.7843,0.1949,357.076
+Hybrid BM25+dense,2,comparison_query,0.5242,0.8514,0.2087,0.8063,0.3851,604.8932
+Hybrid BM25+dense,2,inference_query,0.3821,0.8739,0.0525,0.8161,0.2715,621.1086
+Hybrid BM25+dense,2,temporal_query,0.4624,0.8431,0.1373,0.8137,0.2941,598.1422
+Hybrid BM25+dense,3,comparison_query,0.6041,0.9065,0.3139,0.8247,0.4738,854.4875
+Hybrid BM25+dense,3,inference_query,0.459,0.9177,0.0946,0.8307,0.3349,878.4501
+Hybrid BM25+dense,3,temporal_query,0.5453,0.8897,0.2279,0.8292,0.3668,843.9951
+Hybrid BM25+dense,4,comparison_query,0.6594,0.9399,0.384,0.8331,0.544,1103.3573
+Hybrid BM25+dense,4,inference_query,0.5058,0.9475,0.1278,0.8381,0.3732,1131.3608
+Hybrid BM25+dense,4,temporal_query,0.5907,0.9338,0.2647,0.8403,0.4097,1092.7647
+Hybrid BM25+dense,5,comparison_query,0.6989,0.9549,0.4457,0.8361,0.5801,1347.985
+Hybrid BM25+dense,5,inference_query,0.5444,0.9685,0.1559,0.8424,0.4088,1385.7058
+Hybrid BM25+dense,5,temporal_query,0.6176,0.9461,0.3015,0.8427,0.4387,1330.8922
+Hybrid BM25+dense,6,comparison_query,0.7482,0.9716,0.5242,0.8388,0.6333,1593.4007
+Hybrid BM25+dense,6,inference_query,0.5765,0.9737,0.1716,0.8432,0.4375,1634.8301
+Hybrid BM25+dense,6,temporal_query,0.6511,0.9559,0.3554,0.8444,0.4804,1571.5833
+Hybrid BM25+dense,8,comparison_query,0.8047,0.9833,0.616,0.8404,0.6836,2086.9666
+Hybrid BM25+dense,8,inference_query,0.6347,0.9877,0.2242,0.8451,0.4952,2136.6252
+Hybrid BM25+dense,8,temporal_query,0.7006,0.9804,0.4044,0.8477,0.5376,2061.0368
+Hybrid BM25+dense,10,comparison_query,0.8386,0.9883,0.6745,0.8409,0.7204,2575.3239
+Hybrid BM25+dense,10,inference_query,0.6821,0.9912,0.2872,0.8455,0.5384,2638.704
+Hybrid BM25+dense,10,temporal_query,0.7496,0.9877,0.4828,0.8485,0.5768,2549.076
+Hybrid BM25+dense,12,comparison_query,0.8639,0.9933,0.7195,0.8413,0.7602,3061.7947
+Hybrid BM25+dense,12,inference_query,0.7199,0.9947,0.3327,0.8458,0.574,3139.2574
+Hybrid BM25+dense,12,temporal_query,0.7794,0.9877,0.5221,0.8485,0.616,3032.9265
+Hybrid BM25+dense,15,comparison_query,0.8898,0.9983,0.7713,0.8417,0.7991,3792.6778
+Hybrid BM25+dense,15,inference_query,0.7634,0.9982,0.3958,0.846,0.62,3887.7198
+Hybrid BM25+dense,15,temporal_query,0.8092,0.9877,0.5784,0.8485,0.6634,3748.2328
+Hybrid BM25+dense,20,comparison_query,0.914,0.9983,0.823,0.8417,0.8428,5009.389
+Hybrid BM25+dense,20,inference_query,0.8193,0.9982,0.5044,0.846,0.6883,5135.4939
+Hybrid BM25+dense,20,temporal_query,0.8554,0.9877,0.6765,0.8485,0.7259,4937.6324

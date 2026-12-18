@@ -1,0 +1,55 @@
+[project]
+name = "multihop-graphrag"
+version = "0.1.0"
+description = "GraphRAG на MultiHopRAG: качество поиска против расхода токенов"
+readme = "README.md"
+authors = [
+    { name = "kekgerman", email = "kekgerman81@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "bm25s>=0.2.14",
+    "en-core-web-sm",
+    "matplotlib>=3.9",
+    "networkx>=3.4",
+    "numpy>=2.0",
+    "openai>=1.60",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "pystemmer>=2.2",
+    "python-dotenv>=1.0",
+    "scikit-learn>=1.6",
+    "scipy>=1.14",
+    "sentence-transformers>=3.3",
+    "spacy>=3.8,<3.9",
+    "tiktoken>=0.8",
+    "torch>=2.5",
+    "tqdm>=4.67",
+]
+
+[project.scripts]
+mhrag = "multihop_graphrag.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "N", "SIM", "UP", "W"]

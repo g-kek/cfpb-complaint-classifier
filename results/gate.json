@@ -1,0 +1,7 @@
+{
+  "threshold": 0.7307324886747198,
+  "null_recall": 0.9289099526066351,
+  "false_abstain": 0.009505703422053232,
+  "test_null_queries": 211,
+  "test_answerable_queries": 1578
+}
